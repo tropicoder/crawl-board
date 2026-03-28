@@ -1,10 +1,13 @@
 import { getSupabase } from '@/lib/supabase';
+import { requireAuth } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAuth();
+  if (denied) return denied;
+
   const { id } = await params;
   const sb = getSupabase();
-  // Delete related data first (respects FK constraints)
   await sb.from('findings').delete().eq('target_id', id);
   await sb.from('subdomains').delete().eq('target_id', id);
   await sb.from('scan_reports').delete().eq('target_id', id);
@@ -13,6 +16,9 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
 }
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAuth();
+  if (denied) return denied;
+
   const { id } = await params;
   const body = await req.json();
   const sb = getSupabase();

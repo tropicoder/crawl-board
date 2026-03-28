@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 export default function AddTargetForm() {
   const [open, setOpen] = useState(false);
   const [url, setUrl] = useState('');
-  const [priority, setPriority] = useState(0);
+  const [priority, setPriority] = useState(10);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 

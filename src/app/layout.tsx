@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ClerkProvider } from '@clerk/nextjs';
 import { dark } from '@clerk/themes';
 import './globals.css';
-import Sidebar from '@/components/Sidebar';
+import AuthShell from '@/components/AuthShell';
 
 export const metadata: Metadata = {
   title: 'Crawler Dashboard',
@@ -11,11 +11,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider appearance={{ baseTheme: dark }}>
+    <ClerkProvider appearance={{ theme: dark }}>
       <html lang="en" className="dark">
-        <body className="flex min-h-screen">
-          <Sidebar />
-          <main className="flex-1 p-6 overflow-auto">{children}</main>
+        <body className="min-h-screen bg-gray-950 text-gray-100">
+          <AuthShell>{children}</AuthShell>
         </body>
       </html>
     </ClerkProvider>
